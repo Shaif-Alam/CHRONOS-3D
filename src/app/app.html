@@ -1,0 +1,33 @@
+<div class="app-container">
+  <header>
+    <div class="logo">CHRONOS <span class="version">3D</span></div>
+  </header>
+
+  <main>
+    <div class="visualizer-panel glass-panel">
+      <app-timer-visualizer></app-timer-visualizer>
+    </div>
+
+    <div class="controls-panel glass-panel">
+      <div class="time-presets">
+        <button *ngFor="let p of presets" (click)="setDuration(p)" [class.active]="timer.duration() === p">
+          {{ p / 60 }}m
+        </button>
+      </div>
+
+      <div class="main-controls">
+        <div class="main-controls">
+          <button class="btn-primary" (click)="timer.start()" *ngIf="!timer.isRunning()">
+            Start Timer
+          </button>
+          <button class="btn-warning" (click)="timer.pause()" *ngIf="timer.isRunning()">
+            Pause
+          </button>
+          <button class="btn-secondary" (click)="reset()">
+            Stop
+          </button>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
